@@ -31,7 +31,7 @@ function transactionData(instructions, readBytes, writeBytes) {
 const okFetch = async () => ({
   status: 200,
   ok: true,
-  json: async () => ({
+  text: async () => JSON.stringify({
     result: { transactionData: transactionData(2000, 40, 8), minResourceFee: '1234', latestLedger: 7 },
   }),
 });
@@ -99,7 +99,7 @@ test('run exits 1 and records the error when a scenario fails', async () => {
   const failing = async () => ({
     status: 200,
     ok: true,
-    json: async () => ({ result: { error: 'HostError: Error(Contract, #3)' } }),
+    text: async () => JSON.stringify({ result: { error: 'HostError: Error(Contract, #3)' } }),
   });
   const { code, out } = await run(['run', 's.json', '--rpc-url', 'http://rpc.test'], { cwd: dir, fetchImpl: failing });
   assert.equal(code, 1);
