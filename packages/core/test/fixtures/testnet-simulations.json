@@ -1,0 +1,93 @@
+{
+  "source": "Stellar testnet, https://soroban-testnet.stellar.org, captured 2026-12-09",
+  "method": "getTransactions for recent successful Soroban transactions, then simulateTransaction with each envelope. Entry counts and key types decoded independently with @stellar/stellar-base 15.0.0.",
+  "simulations": [
+    {
+      "txHash": "050e2e2253f92f71c23950711a940e572e1c14e4bbaa1f181de109e989e58787",
+      "readOnlyEntries": 8,
+      "readWriteEntries": 22,
+      "readOnlyKeys": [
+        "contractData(scAddressTypeContract, scvVec)",
+        "contractData(scAddressTypeContract, scvVec)",
+        "contractData(scAddressTypeContract, scvVec)",
+        "contractData(scAddressTypeContract, scvVec)",
+        "contractData(scAddressTypeContract, scvVec)",
+        "contractData(scAddressTypeContract, scvLedgerKeyContractInstance)",
+        "contractData(scAddressTypeContract, scvLedgerKeyContractInstance)",
+        "contractCode"
+      ],
+      "readWriteKeys": [
+        "account",
+        "contractData(scAddressTypeContract, scvVec)",
+        "contractData(scAddressTypeContract, scvVec)",
+        "contractData(scAddressTypeContract, scvVec)",
+        "contractData(scAddressTypeContract, scvVec)",
+        "contractData(scAddressTypeContract, scvVec)",
+        "contractData(scAddressTypeContract, scvVec)",
+        "contractData(scAddressTypeContract, scvVec)",
+        "contractData(scAddressTypeContract, scvVec)",
+        "contractData(scAddressTypeContract, scvVec)",
+        "contractData(scAddressTypeContract, scvVec)",
+        "contractData(scAddressTypeContract, scvVec)",
+        "contractData(scAddressTypeContract, scvVec)",
+        "contractData(scAddressTypeContract, scvVec)",
+        "contractData(scAddressTypeContract, scvVec)",
+        "contractData(scAddressTypeContract, scvVec)",
+        "contractData(scAddressTypeContract, scvVec)",
+        "contractData(scAddressTypeContract, scvVec)",
+        "contractData(scAddressTypeContract, scvVec)",
+        "contractData(scAddressTypeContract, scvVec)",
+        "contractData(scAddressTypeContract, scvVec)",
+        "contractData(scAddressTypeContract, scvVec)"
+      ],
+      "result": {
+        "transactionData": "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",
+        "minResourceFee": "87329",
+        "latestLedger": 6158833
+      }
+    },
+    {
+      "txHash": "82320fe328992cae163285f206c8be87a810004792fa27b8229a2ec62e291483",
+      "readOnlyEntries": 7,
+      "readWriteEntries": 3,
+      "readOnlyKeys": [
+        "contractData(scAddressTypeContract, scvLedgerKeyContractInstance)",
+        "contractData(scAddressTypeContract, scvVec)",
+        "contractData(scAddressTypeContract, scvLedgerKeyContractInstance)",
+        "contractData(scAddressTypeContract, scvLedgerKeyContractInstance)",
+        "contractCode",
+        "contractCode",
+        "contractCode"
+      ],
+      "readWriteKeys": [
+        "contractData(scAddressTypeContract, scvVec)",
+        "contractData(scAddressTypeContract, scvVec)",
+        "contractData(scAddressTypeContract, scvVec)"
+      ],
+      "result": {
+        "transactionData": "AAAAAQAAAAEAAAABAAAABwAAAAYAAAABGgzIQqUoqQvM0YZ7eup6UkfOQVT3plXWhkYMqkwVigQAAAAUAAAAAQAAAAYAAAABpXoaEMmi9UviCeXIDSMQhmB1gz6rVTo8t4o7sCMd1lcAAAAQAAAAAQAAAAMAAAAPAAAAA09icwAAAAASAAAAAVPjin9JTcijRShks8vg7A3Zgl8z4QvNyWBZFDw9ukOUAAAAAwAABJIAAAABAAAABgAAAAGlehoQyaL1S+IJ5cgNIxCGYHWDPqtVOjy3ijuwIx3WVwAAABQAAAABAAAABgAAAAGnn5HeUkilgNSwAzubp8FmgQSYjlrViOU4ZYBkJqRJigAAABQAAAABAAAAB0mxsCHxtN+YYKf8UVpmzlp4KNuMUj2+iXWAY4arJaS5AAAAB3uV1aZ9CHDjgq+yP9uNiwVN/aSy5WQQI/RPaqKjpQqJAAAAB9jK4v09hIl44BYUemyFkJslrT62VQqFup71SamuZc+fAAAAAwAAAAYAAAABGgzIQqUoqQvM0YZ7eup6UkfOQVT3plXWhkYMqkwVigQAAAAQAAAAAQAAAAIAAAAPAAAABFBvb2wAAAASAAAAAVBFzV7Acpp2j9WtAlBYUt9PAo3Ogw5axSIJukhIOy8BAAAAAQAAAAYAAAABpXoaEMmi9UviCeXIDSMQhmB1gz6rVTo8t4o7sCMd1lcAAAAQAAAAAQAAAAMAAAAPAAAAA09icwAAAAASAAAAAVPjin9JTcijRShks8vg7A3Zgl8z4QvNyWBZFDw9ukOUAAAAAwAABJMAAAABAAAABgAAAAGlehoQyaL1S+IJ5cgNIxCGYHWDPqtVOjy3ijuwIx3WVwAAABAAAAABAAAAAgAAAA8AAAAFU3RhdGUAAAAAAAASAAAAAVPjin9JTcijRShks8vg7A3Zgl8z4QvNyWBZFDw9ukOUAAAAAQBG6JAAAADQAAAMYAAAAAAAA8a3",
+        "minResourceFee": "247479",
+        "latestLedger": 6158835
+      }
+    },
+    {
+      "txHash": "716e1fce6b000a6c792a52eadb77d1cd24178544f19d6814088924e90ad5ccc9",
+      "readOnlyEntries": 4,
+      "readWriteEntries": 1,
+      "readOnlyKeys": [
+        "contractData(scAddressTypeContract, scvU128)",
+        "contractData(scAddressTypeContract, scvLedgerKeyContractInstance)",
+        "contractData(scAddressTypeContract, scvLedgerKeyContractInstance)",
+        "contractCode"
+      ],
+      "readWriteKeys": [
+        "contractData(scAddressTypeContract, scvVec)"
+      ],
+      "result": {
+        "transactionData": "AAAAAAAAAAQAAAAGAAAAAaWpLXTK/NmNXipsAS47yF3keLwXZUwovPmOyvf+bmXQAAAACTUOXPyhsIJtS0+DerLojKUAAAABAAAABgAAAAGlqS10yvzZjV4qbAEuO8hd5Hi8F2VMKLz5jsr3/m5l0AAAABQAAAABAAAABgAAAAG/ovf4m+//HAD3EwcQx4AfIA4Wljo7VDH3koa8o1tFDAAAABQAAAABAAAAB9bPoxKBmuzObO04SZrCfC/ffPj1SfkVs0YmSsI0awz5AAAAAQAAAAYAAAABv6L3+Jvv/xwA9xMHEMeAHyAOFpY6O1Qx95KGvKNbRQwAAAAQAAAAAQAAAAIAAAAPAAAACUFsbG93YW5jZQAAAAAAABEAAAABAAAAAgAAAA8AAAAEZnJvbQAAABIAAAAAAAAAAAVbkWyZPJuCAmR45LsByUfq0GuvMZNSOnNb/5DZrjmBAAAADwAAAAdzcGVuZGVyAAAAABIAAAABpaktdMr82Y1eKmwBLjvIXeR4vBdlTCi8+Y7K9/5uZdAAAAAAAA71cgAAAAAAAAEoAAAAAAAAQUU=",
+        "minResourceFee": "16709",
+        "latestLedger": 6158834
+      }
+    }
+  ]
+}

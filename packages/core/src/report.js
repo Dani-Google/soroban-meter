@@ -1,4 +1,12 @@
-export const METRICS = ['cpuInsns', 'memBytes', 'readBytes', 'writeBytes', 'minResourceFee'];
+export const METRICS = [
+  'cpuInsns',
+  'memBytes',
+  'readBytes',
+  'writeBytes',
+  'readOnlyEntries',
+  'readWriteEntries',
+  'minResourceFee',
+];
 
 /**
  * @param {{ network?: string|null, rpcUrl?: string|null, scenarios: object[], generatedAt?: Date }} input

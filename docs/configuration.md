@@ -38,7 +38,7 @@ stellar contract invoke --id <CONTRACT_ID> --source <IDENTITY> --network testnet
 | `meter show <report.json>` | `--markdown` |
 | `meter diff <base.json> <head.json>` | `--max-increase 5%` (default), `--metrics cpuInsns,minResourceFee` (default), `--markdown` |
 
-Valid metrics: `cpuInsns`, `memBytes`, `readBytes`, `writeBytes`, `minResourceFee`.
+Valid metrics: `cpuInsns`, `memBytes`, `readBytes`, `writeBytes`, `readOnlyEntries`, `readWriteEntries`, `minResourceFee`.
 
 ## Exit codes
 
@@ -51,4 +51,4 @@ Valid metrics: `cpuInsns`, `memBytes`, `readBytes`, `writeBytes`, `minResourceFe
 
 ## Report format
 
-`meter run` writes JSON with `version: 1`, `network`, `rpcUrl`, `generatedAt` and a `scenarios` array. Each scenario has `name`, `ok`, `error`, `cpuInsns`, `memBytes`, `readBytes`, `writeBytes`, `minResourceFee` and `latestLedger`. Values that were not available are `null`.
+`meter run` writes JSON with `version: 1`, `network`, `rpcUrl`, `generatedAt` and a `scenarios` array. Each scenario has `name`, `ok`, `error`, `cpuInsns`, `memBytes`, `readBytes`, `writeBytes`, `readOnlyEntries`, `readWriteEntries`, `minResourceFee` and `latestLedger`. Values that were not available are `null`.

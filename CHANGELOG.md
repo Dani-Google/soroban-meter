@@ -11,6 +11,7 @@ All notable changes are recorded here. Format: [Keep a Changelog](https://keepac
 - `cli`: `meter run`, `meter show`, `meter diff`.
 - `action`: composite GitHub Action.
 - Documentation, CI, contributor tooling and 40 scoped issues.
+- `core`: `readOnlyEntries` and `readWriteEntries`, the number of ledger entries a call reads and writes, decoded from the footprint by `decodeFootprintCounts`. Both are in `METRICS`, so `meter diff --metrics` can gate on them (#14).
 
 ### Fixed
 - `rpc`: reject inherited object property names as unknown network presets.

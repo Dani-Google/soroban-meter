@@ -1,4 +1,4 @@
-import { decodeResourceTail } from './xdr.js';
+import { decodeFootprintCounts, decodeResourceTail } from './xdr.js';
 
 function toNumberOrNull(value) {
   if (value === undefined || value === null || value === '') return null;
@@ -11,6 +11,8 @@ const NO_METRICS = {
   memBytes: null,
   readBytes: null,
   writeBytes: null,
+  readOnlyEntries: null,
+  readWriteEntries: null,
   minResourceFee: null,
 };
 
@@ -31,7 +33,8 @@ const NO_METRICS = {
 /**
  * Turn the `result` object of a simulateTransaction response into a flat measurement.
  *
- * CPU instructions and read/write bytes come from `transactionData`. `cost` is not in the
+ * CPU instructions, read/write bytes and footprint entry counts come from `transactionData`.
+ * The entry counts are `null` when the footprint cannot be decoded. `cost` is not in the
  * documented response schema, so it is only used for memory and as a CPU fallback.
  *
  * @param {object} result the JSON-RPC `result` field
@@ -48,11 +51,17 @@ export function parseSimulation(result) {
   }
 
   let tail = null;
+  let footprint = null;
   if (typeof result.transactionData === 'string' && result.transactionData !== '') {
     try {
       tail = decodeResourceTail(result.transactionData);
     } catch {
       tail = null;
+    }
+    try {
+      footprint = decodeFootprintCounts(result.transactionData);
+    } catch {
+      footprint = null;
     }
   }
 
@@ -74,6 +83,8 @@ export function parseSimulation(result) {
     memBytes: toNumberOrNull(cost.memBytes),
     readBytes: tail ? tail.readBytes : null,
     writeBytes: tail ? tail.writeBytes : null,
+    readOnlyEntries: footprint ? footprint.readOnlyEntries : null,
+    readWriteEntries: footprint ? footprint.readWriteEntries : null,
     minResourceFee: toNumberOrNull(result.minResourceFee),
     latestLedger,
   };
