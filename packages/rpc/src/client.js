@@ -45,11 +45,17 @@ async function attemptOnce({ url, body, timeoutMs, fetchImpl }) {
   if (!response.ok) {
     throw new RpcError(`RPC returned HTTP ${response.status}`, { status: response.status });
   }
+  let raw;
+  try {
+    raw = await response.text();
+  } catch (cause) {
+    throw new RpcError(`failed to read RPC response body: ${cause.message}`, { status: response.status });
+  }
   let payload;
   try {
-    payload = await response.json();
+    payload = JSON.parse(raw);
   } catch {
-    throw new RpcError('RPC returned invalid JSON');
+    throw new RpcError(`RPC returned invalid JSON: ${raw.slice(0, 200)}`, { status: response.status });
   }
   if (payload.error) {
     throw new RpcError(`RPC error ${payload.error.code}: ${payload.error.message}`, {

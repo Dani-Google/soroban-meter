@@ -101,3 +101,34 @@ test('resolveRpcUrl rejects inherited object property names', () => {
     (error) => error instanceof RangeError && /unknown network "toString"/.test(error.message),
   );
 });
+
+test('includes a snippet of the body when the response is not JSON', async () => {
+  requests.length = 0;
+  handler = (_req, res) => {
+    res.writeHead(200, { 'content-type': 'text/html' });
+    res.end('<!DOCTYPE html>\n<html><body><h1>502 Bad Gateway</h1></body></html>');
+  };
+  await assert.rejects(
+    simulateTransaction({ rpcUrl, transaction: 'AAAA', retryDelayMs: 1 }),
+    (err) => err instanceof RpcError && /invalid JSON/.test(err.message) && err.message.includes('<!DOCTYPE html>'),
+  );
+  assert.equal(requests.length, 1);
+});
+
+test('truncates the body snippet in the invalid JSON error to 200 characters', async () => {
+  const filler = 'A'.repeat(300);
+  handler = (_req, res) => {
+    res.writeHead(200, { 'content-type': 'text/html' });
+    res.end(`<!DOCTYPE html>${filler}UNIQUE_TAIL`);
+  };
+  await assert.rejects(
+    simulateTransaction({ rpcUrl, transaction: 'AAAA', retryDelayMs: 1 }),
+    (err) => {
+      assert.ok(err instanceof RpcError);
+      assert.match(err.message, /RPC returned invalid JSON: /);
+      assert.ok(err.message.includes('<!DOCTYPE html>'));
+      assert.ok(!err.message.includes('UNIQUE_TAIL'));
+      return true;
+    },
+  );
+});
