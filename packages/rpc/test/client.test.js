@@ -21,7 +21,10 @@ before(async () => {
   rpcUrl = `http://127.0.0.1:${server.address().port}`;
 });
 
-after(() => server.close());
+after(async () => {
+  server.closeAllConnections();
+  await new Promise((resolve) => server.close(resolve));
+});
 
 const reply = (res, status, payload) => {
   res.writeHead(status, { 'content-type': 'application/json' });
@@ -99,6 +102,16 @@ test('resolveRpcUrl rejects inherited object property names', () => {
   assert.throws(
     () => resolveRpcUrl({ network: 'toString' }),
     (error) => error instanceof RangeError && /unknown network "toString"/.test(error.message),
+  );
+});
+
+test('times out after timeoutMs and throws a retryable RpcError', async () => {
+  handler = (_req, _res) => {
+    // Intentionally never respond, so AbortSignal.timeout fires.
+  };
+  await assert.rejects(
+    simulateTransaction({ rpcUrl, transaction: 'AAAA', timeoutMs: 50, retries: 0, retryDelayMs: 1 }),
+    (err) => err instanceof RpcError && err.retryable === true,
   );
 });
 
