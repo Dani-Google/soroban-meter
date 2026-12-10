@@ -1,6 +1,6 @@
 import { parseArgs } from 'node:util';
-import { writeFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { existsSync, writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
 import { createReport, parseSimulation } from '@soroban-meter/core';
 import { resolveRpcUrl, simulateTransaction } from '@soroban-meter/rpc';
 import { renderReportTable } from '@soroban-meter/report';
@@ -32,6 +32,10 @@ export async function runCommand(args, io) {
   }
   const { values, positionals } = parsed;
   if (positionals.length !== 1) throw new UsageError('usage: meter run <scenarios.json> [options]');
+  const outPath = resolve(io.cwd, values.out ?? 'meter-report.json');
+  if (!existsSync(dirname(outPath))) {
+    throw new UsageError(`--out directory does not exist: ${dirname(outPath)}`);
+  }
 
   const config = loadScenarios(resolve(io.cwd, positionals[0]));
   const network = values.network ?? config.network ?? 'testnet';
@@ -60,7 +64,6 @@ export async function runCommand(args, io) {
   }
 
   const report = createReport({ network, rpcUrl, scenarios: results });
-  const outPath = resolve(io.cwd, values.out ?? 'meter-report.json');
   writeFileSync(outPath, `${JSON.stringify(report, null, 2)}\n`);
 
   io.stdout.write(values.json ? `${JSON.stringify(report, null, 2)}\n` : `${renderReportTable(report)}\n`);
