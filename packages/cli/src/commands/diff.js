@@ -17,11 +17,22 @@ function loadReport(io, file) {
 
 function renderDiffText(diff) {
   const lines = [];
+  const threshold = typeof diff.maxIncreasePct === 'number'
+    ? `+${diff.maxIncreasePct}%`
+    : 'per-metric thresholds';
   if (diff.rows.length > 0) {
     lines.push(
       renderTable(
-        ['scenario', 'metric', 'base', 'head', 'change', 'status'],
-        diff.rows.map((r) => [r.name, r.metric, formatNumber(r.base), formatNumber(r.head), formatPct(r.pct), r.status]),
+        ['scenario', 'metric', 'base', 'head', 'change', 'max increase', 'status'],
+        diff.rows.map((r) => [
+          r.name,
+          r.metric,
+          formatNumber(r.base),
+          formatNumber(r.head),
+          formatPct(r.pct),
+          `+${r.maxIncreasePct}%`,
+          r.status,
+        ]),
       ),
     );
   }
@@ -30,8 +41,8 @@ function renderDiffText(diff) {
   if (diff.removed.length > 0) lines.push(`removed: ${diff.removed.join(', ')}`);
   lines.push(
     diff.passed
-      ? `OK: no regressions above +${diff.maxIncreasePct}%`
-      : `REGRESSION: ${diff.regressions.length} metric(s) above +${diff.maxIncreasePct}%, ${diff.failed.length} failed scenario(s)`,
+      ? `OK: no regressions above ${threshold}`
+      : `REGRESSION: ${diff.regressions.length} metric(s) above ${threshold}, ${diff.failed.length} failed scenario(s)`,
   );
   return `${lines.join('\n')}\n`;
 }
