@@ -57,21 +57,44 @@ test('renderReportMarkdown emits a Markdown table', () => {
   assert.match(out, /\| a \| 1,234,567 \| - \|/);
 });
 
+test('renderReportMarkdown escapes user-provided table cells', () => {
+  const out = renderReportMarkdown({
+    scenarios: [scenario('a|b\nc', { ok: false, error: 'bad|thing\nnext line' })],
+  });
+  assert.match(out, /\| a\\\|b c \|/);
+  assert.match(out, /failed: bad\\\|thing next line/);
+});
+
 test('renderDiffMarkdown states the verdict, rows, failures and added/removed scenarios', () => {
   const out = renderDiffMarkdown({
     passed: false,
     maxIncreasePct: 5,
     metrics: ['cpuInsns'],
-    rows: [{ name: 'a', metric: 'cpuInsns', base: 100, head: 120, pct: 20, status: 'regression' }],
+    rows: [{ name: 'a', metric: 'cpuInsns', base: 100, head: 120, pct: 20, maxIncreasePct: 5, status: 'regression' }],
     failed: [{ name: 'b', error: 'boom' }],
     added: ['c'],
     removed: ['d'],
   });
   assert.match(out, /regressions found/);
-  assert.match(out, /\| a \| cpuInsns \| 100 \| 120 \| \+20\.0% \| regression \|/);
+  assert.match(out, /\| a \| cpuInsns \| 100 \| 120 \| \+20\.0% \| \+5% \| regression \|/);
   assert.match(out, /- b: boom/);
   assert.match(out, /Added scenarios: c/);
   assert.match(out, /Removed scenarios: d/);
+});
+
+test('renderDiffMarkdown escapes user-provided table cells', () => {
+  const out = renderDiffMarkdown({
+    passed: true,
+    maxIncreasePct: { default: 5, cpuInsns: 10 },
+    metrics: ['cpuInsns'],
+    rows: [{ name: 'a|b\nc', metric: 'cpu|Insns', base: 1, head: 2, pct: 100, maxIncreasePct: 10, status: 'regression' }],
+    failed: [],
+    added: [],
+    removed: [],
+  });
+  assert.match(out, /Threshold: per metric/);
+  assert.match(out, /\| a\\\|b c \| cpu\\\|Insns \|/);
+  assert.match(out, /\| \+100\.0% \| \+10% \| regression \|/);
 });
 
 test('renderDiffMarkdown says no regressions when the diff passed', () => {

@@ -12,7 +12,7 @@ Package `@soroban-meter/core` in `packages/core`. Pure functions, no dependencie
 | `base64ToBytes(b64)` | Base64 to `Uint8Array`, rejecting empty input. |
 | `createReport({ network, rpcUrl, scenarios })` | Build a version 1 report. |
 | `validateReport(report)` | Throw if a report is malformed or has duplicate scenario names. |
-| `diffReports(base, head, { maxIncreasePct, metrics })` | Compare two reports. Returns `rows`, `added`, `removed`, `failed`, `regressions` and `passed`. |
+| `diffReports(base, head, { maxIncreasePct, minDelta, metrics })` | Compare two reports. `maxIncreasePct` may be a number or per-metric object with an optional `default`; each row includes its effective `maxIncreasePct`. `minDelta` defaults to `0`. Returns `rows`, `added`, `removed`, `failed`, `regressions` and `passed`. |
 | `parseThreshold(input)` | `"5%"` or `5` to the number 5. |
 | `METRICS` | `cpuInsns`, `memBytes`, `readBytes`, `writeBytes`, `readOnlyEntries`, `readWriteEntries`, `minResourceFee`. |
 
@@ -26,7 +26,7 @@ The tests check the counts against simulations captured from testnet (`test/fixt
 
 ## Diff statuses
 
-`regression` (increase above the threshold), `increased` (up but within it), `unchanged`, `improved`, `n/a` (a value is missing on either side). A scenario that fails in head fails the whole diff.
+`regression` (increase above both thresholds), `increased` (up but within the percentage threshold or at most `minDelta`), `unchanged`, `improved`, `n/a` (a value is missing on either side). `maxIncreasePct` values and `minDelta` must be finite, non-negative numbers. A scenario that fails in head fails the whole diff.
 
 ## Tests
 
