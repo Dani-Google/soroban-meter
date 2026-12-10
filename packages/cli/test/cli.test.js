@@ -150,3 +150,17 @@ test('a missing report file is a usage error that names the file', async () => {
   assert.equal(code, 2);
   assert.match(err, /nope\.json/);
 });
+
+test('run fails with exit code 2 before any RPC call when the --out directory does not exist', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'meter-'));
+  writeFileSync(join(dir, 's.json'), JSON.stringify({ scenarios: [{ name: 'a', transaction: 'AAAA' }] }));
+  let calls = 0;
+  const recording = async () => { calls++; return okFetch(); };
+  const { code, err } = await run(['run', 's.json', '--out', 'missing/dir/r.json', '--rpc-url', 'http://rpc.test'], {
+    cwd: dir,
+    fetchImpl: recording,
+  });
+  assert.equal(code, 2);
+  assert.match(err, /missing\/dir/);
+  assert.equal(calls, 0);
+});
