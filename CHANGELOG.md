@@ -16,3 +16,4 @@ All notable changes are recorded here. Format: [Keep a Changelog](https://keepac
 ### Fixed
 - `rpc`: reject inherited object property names as unknown network presets.
 - `core`: `parseSimulation` documents its return value with a `Measurement` JSDoc typedef, so editors autocomplete its fields (#5).
+- `cli`: `meter run` fails with exit code 2 before any RPC call when the `--out` directory does not exist (#54).
