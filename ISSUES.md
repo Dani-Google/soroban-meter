@@ -1,6 +1,6 @@
 # Issues
 
-40 scoped issues, grouped by module and effort. They are filed on GitHub with the same number and title (`node scripts/file-issues.mjs OWNER/REPO`).
+48 scoped issues, grouped by module and effort. They are filed on GitHub with the same number and title (`node scripts/file-issues.mjs OWNER/REPO`).
 
 Claim an issue by commenting on it and wait to be assigned. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -13,6 +13,7 @@ Claim an issue by commenting on it and wait to be assigned. See [CONTRIBUTING.md
 - **#7** Surface restorePreamble in parseSimulation _(enhancement)_
 - **#8** Add an optional meta object to createReport _(enhancement)_
 - **#9** Test that every shipped fixture passes validateReport _(enhancement, good first issue)_
+- **#56** diffReports silently compares reports from different networks _(enhancement)_
 
 ### medium
 
@@ -34,6 +35,7 @@ Claim an issue by commenting on it and wait to be assigned. See [CONTRIBUTING.md
 - **#17** Validate timeoutMs, retries and retryDelayMs in simulateTransaction _(bug)_
 - **#18** Add jitter to the retry backoff _(enhancement)_
 - **#19** Test the timeout path of simulateTransaction _(enhancement, good first issue)_
+- **#58** Reject a non-base64 transaction before calling the RPC _(enhancement)_
 
 ### medium
 
@@ -50,6 +52,7 @@ Claim an issue by commenting on it and wait to be assigned. See [CONTRIBUTING.md
 - **#25** Add status icons to the Markdown diff table _(enhancement)_
 - **#26** Truncate long error messages in renderReportTable _(enhancement)_
 - **#27** Add golden-file tests for renderReportMarkdown _(enhancement, good first issue)_
+- **#59** Show network and generation time above the table in meter show _(enhancement)_
 
 ### medium
 
@@ -68,6 +71,9 @@ Claim an issue by commenting on it and wait to be assigned. See [CONTRIBUTING.md
 - **#32** Colorize status in text output _(enhancement)_
 - **#33** Detect the placeholder transaction from the example scenarios file _(enhancement, good first issue)_
 - **#34** Test the added and removed scenario output of meter diff _(enhancement, good first issue)_
+- **#54** meter run loses all results when the --out directory does not exist _(bug, good first issue)_
+- **#57** Print per-scenario progress to stderr during meter run _(enhancement, good first issue)_
+- **#60** Add unit tests for every validation branch of loadScenarios _(enhancement, good first issue)_
 
 ### medium
 
@@ -76,6 +82,7 @@ Claim an issue by commenting on it and wait to be assigned. See [CONTRIBUTING.md
 - **#37** Add --json to meter diff _(enhancement)_
 - **#38** Add a meter init command _(enhancement)_
 - **#39** Expand ${ENV} variables in rpcUrl _(enhancement)_
+- **#55** API keys in rpcUrl are written to report.json and echoed in errors _(bug)_
 
 ### high
 
@@ -88,6 +95,10 @@ Claim an issue by commenting on it and wait to be assigned. See [CONTRIBUTING.md
 - **#41** Add a full workflow example to docs/module-action.md _(enhancement, good first issue)_
 - **#42** Upload meter-report.json as a workflow artifact _(enhancement)_
 - **#43** Forward a metrics input to meter diff _(enhancement)_
+
+### medium
+
+- **#61** Expose passed and report-path outputs from the GitHub Action _(enhancement)_
 
 ### high
 

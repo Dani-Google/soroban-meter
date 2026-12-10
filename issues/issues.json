@@ -597,5 +597,134 @@
       "Unit tests with a mocked `fetch` cover create, update and skip paths",
       "Required `permissions` are documented in `docs/module-action.md`"
     ]
+  },
+  {
+    "number": 54,
+    "module": "cli",
+    "effort": "trivial",
+    "type": "bug",
+    "goodFirstIssue": true,
+    "title": "meter run loses all results when the --out directory does not exist",
+    "problem": "`runCommand` in `packages/cli/src/commands/run.js` simulates every scenario first and only then calls `writeFileSync` for the `--out` path. If the parent directory does not exist (for example `--out reports/head.json`), `writeFileSync` throws ENOENT after all the RPC work is done, the results are discarded, and `main()` in `packages/cli/src/main.js` exits with code 3 (unexpected error) instead of code 2 (usage error).",
+    "todo": "Before sending any request, check that the parent directory of the `--out` path exists and throw a `UsageError` that names the directory if it does not. Do not create directories automatically.",
+    "criteria": [
+      "`meter run scenarios.json --out missing/dir/r.json` fails before any RPC call is made",
+      "Exit code is 2 and stderr names the missing directory",
+      "Existing paths, including the default `meter-report.json`, behave as before",
+      "Test added in `packages/cli/test/cli.test.js` using a fake `fetchImpl` that records calls and asserts it was never called"
+    ]
+  },
+  {
+    "number": 55,
+    "module": "cli",
+    "effort": "medium",
+    "type": "bug",
+    "goodFirstIssue": false,
+    "title": "API keys in rpcUrl are written to report.json and echoed in errors",
+    "problem": "`runCommand` in `packages/cli/src/commands/run.js` passes the full `rpcUrl` to `createReport` (`packages/core/src/report.js`), so a URL such as `https://rpc.example/v1/SECRETKEY` is saved in `meter-report.json` and printed by `--json`. Reports are meant to be committed as baselines, so this can publish a provider API key. `parseRpcUrl` in `packages/rpc/src/client.js` also puts the raw URL into its `invalid RPC URL:` error message.",
+    "todo": "Add a `redactUrl(url)` helper to `packages/rpc/src/networks.js` and export it from `packages/rpc/src/index.js`. It keeps the protocol and hostname and replaces any credentials, query string and path beyond `/` with `/***`. URLs that have no credentials, no query and a path of only `/` are returned unchanged. Use it for `report.rpcUrl` in `runCommand` and in the error message in `parseRpcUrl`.",
+    "criteria": [
+      "`redactUrl('https://user:pw@rpc.example/v1/KEY?x=1')` returns `https://rpc.example/***`",
+      "`redactUrl('https://soroban-testnet.stellar.org')` is unchanged",
+      "A report written with a keyed URL contains no key (asserted in a CLI test)",
+      "The `invalid RPC URL` error never contains the original path or query",
+      "Docs note in `docs/configuration.md` that reports store a redacted URL"
+    ]
+  },
+  {
+    "number": 56,
+    "module": "core",
+    "effort": "trivial",
+    "type": "enhancement",
+    "goodFirstIssue": false,
+    "title": "diffReports silently compares reports from different networks",
+    "problem": "`diffReports` in `packages/core/src/diff.js` never looks at `report.network`, so diffing a testnet baseline against a mainnet run produces misleading deltas with no warning.",
+    "todo": "Add `networkMismatch` (boolean) and `networks` (an array `[base.network, head.network]`) to the `diffReports` result. Do not change `passed`. If either network is `null`, `networkMismatch` is `false`. Showing a warning in the CLI is out of scope for this issue.",
+    "criteria": [
+      "Testnet vs mainnet gives `networkMismatch: true` and the two names in `networks`",
+      "Same network, or a `null` on either side, gives `false`",
+      "`passed` is unaffected in every case",
+      "Tests added in `packages/core/test/diff.test.js` and `docs/module-core.md` updated"
+    ]
+  },
+  {
+    "number": 57,
+    "module": "cli",
+    "effort": "trivial",
+    "type": "enhancement",
+    "goodFirstIssue": true,
+    "title": "Print per-scenario progress to stderr during meter run",
+    "problem": "`runCommand` in `packages/cli/src/commands/run.js` prints nothing until every scenario has finished, so a suite with many scenarios or a slow RPC looks hung.",
+    "todo": "After each scenario, write a line such as `[2/5] token.transfer ok` or `[2/5] token.transfer failed` to `io.stderr`. Leave stdout alone so the table and `--json` output can still be piped.",
+    "criteria": [
+      "Progress lines go to stderr only, one per scenario, in scenario order",
+      "stdout is byte-for-byte unchanged and `--json` output still parses",
+      "Test added with fake `stdout`/`stderr` sinks in `packages/cli/test/cli.test.js`",
+      "Existing tests still pass"
+    ]
+  },
+  {
+    "number": 58,
+    "module": "rpc",
+    "effort": "trivial",
+    "type": "enhancement",
+    "goodFirstIssue": false,
+    "title": "Reject a non-base64 transaction before calling the RPC",
+    "problem": "`simulateTransaction` in `packages/rpc/src/client.js` only checks that `transaction` is a non-empty string. A pasted value that contains spaces, line breaks or a placeholder is sent to the network and returns a confusing RPC error. This overlaps #33, which handles the placeholder case in the CLI.",
+    "todo": "Trim surrounding whitespace from `transaction`, then throw a `TypeError` before sending anything unless it is valid standard base64 (characters `A-Za-z0-9+/` with optional `=` padding, length a multiple of 4).",
+    "criteria": [
+      "A value with an internal space or `!` throws `TypeError` and the mock server receives no request",
+      "A value with a trailing newline is accepted and sent trimmed",
+      "Valid base64 behaves exactly as before",
+      "Tests added in `packages/rpc/test/client.test.js`"
+    ]
+  },
+  {
+    "number": 59,
+    "module": "report",
+    "effort": "trivial",
+    "type": "enhancement",
+    "goodFirstIssue": false,
+    "title": "Show network and generation time above the table in meter show",
+    "problem": "`meter show` prints only the table (`renderReportTable` in `packages/report/src/table.js`), so a saved report does not say which network it was measured on or when.",
+    "todo": "Add `renderReportHeader(report)` to the report package, export it from `packages/report/src/index.js`, and print it above the table in `showCommand` (`packages/cli/src/commands/show.js`). It returns one line such as `network: testnet | generated: 2026-01-01T00:00:00.000Z` and omits any missing field. It must never print `rpcUrl`.",
+    "criteria": [
+      "Output for `fixtures/sample-report.json` starts with the header line",
+      "A report with no `network` omits that field without printing `undefined`",
+      "`rpcUrl` never appears in the output (asserted in a test)",
+      "Tests added in `packages/report/test/report.test.js` and `packages/cli/test/cli.test.js`; docs updated"
+    ]
+  },
+  {
+    "number": 60,
+    "module": "cli",
+    "effort": "trivial",
+    "type": "enhancement",
+    "goodFirstIssue": true,
+    "title": "Add unit tests for every validation branch of loadScenarios",
+    "problem": "`loadScenarios` in `packages/cli/src/config.js` has four validation branches (missing or empty `scenarios`, missing `name`, missing `transaction`, duplicate `name`), but `packages/cli/test/cli.test.js` only exercises the first one.",
+    "todo": "Add `packages/cli/test/config.test.js` that calls `loadScenarios` directly on temporary JSON files and covers each branch plus a valid file.",
+    "criteria": [
+      "One test per branch asserts a `UsageError` and checks the message names the file or scenario",
+      "A valid file returns the parsed config unchanged",
+      "A non-object JSON value (for example `[]`) is covered",
+      "`npm test` passes and the new test file runs as part of it"
+    ]
+  },
+  {
+    "number": 61,
+    "module": "action",
+    "effort": "medium",
+    "type": "enhancement",
+    "goodFirstIssue": false,
+    "title": "Expose passed and report-path outputs from the GitHub Action",
+    "problem": "`packages/action/action.yml` declares no `outputs`, so later workflow steps cannot tell whether the diff passed or where the report is. The diff step pipes `meter diff` into `tee`, and with `pipefail` a failing diff ends the step before anything else can run. Overlaps #43 (metrics input) and #44 (pull request comment).",
+    "todo": "Add outputs `report-path` (always `meter-report.json`) and `passed` (`true` or `false`, empty when no baseline is given). In the diff step capture the exit code without aborting, write `passed` to `$GITHUB_OUTPUT`, append the Markdown to `$GITHUB_STEP_SUMMARY`, then exit with the original code so regressions still fail the job.",
+    "criteria": [
+      "Both outputs are declared in `action.yml` and documented in `docs/module-action.md`",
+      "A regression still fails the job and still sets `passed=false`",
+      "`packages/action/test/action.test.js` asserts the outputs exist",
+      "Verified in a real workflow run, with a link to the run in the PR"
+    ]
   }
 ]
