@@ -16,7 +16,7 @@ Full option and exit code reference: [configuration](configuration.md).
 | --- | --- |
 | `bin/meter.js` | Entry point; sets the exit code from `main()`. |
 | `src/main.js` | `main(argv, io)`: dispatch and error to exit code mapping. Takes streams, `fetch` and `cwd` as arguments so it can be tested in-process. |
-| `src/commands/run.js` | Simulate each scenario, write the report, print a table. |
+| `src/commands/run.js` | Simulate each scenario, write the report, print a table. Fails before simulating when the `--out` directory does not exist. |
 | `src/commands/show.js` | Print a report. |
 | `src/commands/diff.js` | Compare two reports. |
 | `src/config.js` | Load and validate the scenarios file. |
